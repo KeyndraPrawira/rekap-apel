@@ -15,7 +15,7 @@ class RekapApelService
     /** Simbol yang tampil di sel tiap pegawai, sesuai enum status di tabel detail_rekap. */
     const SIMBOL_STATUS = [
         'Hadir'       => '✓',
-        'Tidak Hadir' => '-',
+        'Tidak Hadir' => '✗',
         'Izin'        => 'I',
         'Sakit'       => 'S',
         'Dinas Luar'  => 'DL',
