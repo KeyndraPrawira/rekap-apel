@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" x-data="{ sidebarOpen: true, mobileSidebarOpen: false }" :class="{ 'overflow-hidden': mobileSidebarOpen }">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,8 +10,8 @@
 
     <!-- Tailwind CSS CDN -->
     <script>
-        window.tailwind = window.tailwind || {};
-        window.tailwind.config = {
+        // Diterapkan setelah CDN selesai dimuat, karena CDN menimpa window.tailwind
+        window.tailwindConfig = {
             theme: {
                 extend: {
                     colors: {
@@ -29,7 +29,7 @@
             }
         };
     </script>
-    <script defer src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.tailwindcss.com" onload="tailwind.config = window.tailwindConfig"></script>
 
     <!-- Alpine.js (Standar Laravel Breeze untuk Interaktivitas UI) -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -76,7 +76,7 @@
         }
     </style>
 </head>
-<body class="bg-bodybg font-sans text-gray-700 antialiased flex min-h-screen">
+<body class="bg-bodybg font-sans text-gray-700 antialiased flex min-h-screen" x-data="{ sidebarOpen: true, mobileSidebarOpen: false }" :class="{ 'overflow-hidden': mobileSidebarOpen }">
     @include('layouts.loading')
 
     <!-- ========================================== -->

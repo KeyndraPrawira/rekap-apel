@@ -2,10 +2,9 @@
 @php
     // Lebar kolom dalam persen. Kolom hari dibatasi agar rentang 7 hari tetap muat, sisanya untuk kolom nama
     $lebarNo   = 4;
-    $lebarNip  = 18;
     $lebarKet  = 5;
     $lebarHari = min(12, 45 / max(count($hari), 1));
-    $lebarNama = 100 - $lebarNo - $lebarNip - $lebarKet - $lebarHari * count($hari);
+    $lebarNama = 100 - $lebarNo - $lebarKet - $lebarHari * count($hari);
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -34,7 +33,6 @@
         table.rekap th.hari { background: #e5e7eb; font-size: 7.5px; }
         table.rekap th.sesi { background: #facc15; font-size: 8.5px; }
         table.rekap td.nomor { font-weight: bold; }
-        table.rekap td.nip { font-weight: bold; font-size: 8.5px; white-space: nowrap; }
         table.rekap td.nama { text-align: left; padding-left: 4px; font-weight: bold; }
         table.rekap td.label { text-align: left; font-weight: bold; padding-left: 4px; }
 
@@ -54,7 +52,6 @@
         <thead>
             <tr>
                 <th rowspan="2" style="width: {{ $lebarNo }}%">NO</th>
-                <th rowspan="2" style="width: {{ $lebarNip }}%">NIP</th>
                 <th rowspan="2" style="width: {{ $lebarNama }}%">NAMA</th>
                 @foreach($hari as $h)
                     <th class="hari" colspan="2" style="width: {{ $lebarHari }}%">{{ $h['label'] }}</th>
@@ -72,7 +69,6 @@
             @forelse($baris as $b)
                 <tr>
                     <td class="nomor">{{ $b['no'] }}</td>
-                    <td class="nip">{{ $b['nip'] }}</td>
                     <td class="nama">{{ $b['nama'] }}</td>
                     @foreach($kolom as $k)
                         <td>{{ $b['sel'][$k['key']] ?? '' }}</td>
@@ -81,12 +77,12 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="{{ count($kolom) + 4 }}">Belum ada data pegawai.</td>
+                    <td colspan="{{ count($kolom) + 3 }}">Belum ada data pegawai.</td>
                 </tr>
             @endforelse
             @foreach(['JUMLAH PEGAWAI' => 'JUMLAH PEGAWAI STAF', 'HADIR' => 'HADIR', 'TIDAK HADIR' => 'TIDAK HADIR'] as $key => $label)
                 <tr>
-                    <td class="label" colspan="3">{{ $label }}</td>
+                    <td class="label" colspan="2">{{ $label }}</td>
                     @foreach($kolom as $k)
                         <td><strong>{{ $ringkasan[$key][$k['key']] ?? '' }}</strong></td>
                     @endforeach

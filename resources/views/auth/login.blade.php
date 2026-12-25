@@ -6,7 +6,7 @@
 
     <x-auth-session-status class="mb-5" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}" class="space-y-5">
+    <form method="POST" action="{{ route('login') }}" data-turbo="false" class="space-y-5">
         @csrf
 
         <div>
