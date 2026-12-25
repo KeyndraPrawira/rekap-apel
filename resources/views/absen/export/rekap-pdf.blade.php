@@ -13,6 +13,7 @@
 
         /* Tabel mengisi lebar penuh. Kolom membesar proporsional sesuai isi */
         table.rekap { width: 100%; border-collapse: collapse; }
+        table.rekap.perhitungan { margin-top: 14px; }
         table.rekap th, table.rekap td {
             border: 1px solid #000;
             padding: 3px 2px;
@@ -23,6 +24,8 @@
         table.rekap th { font-weight: bold; }
         table.rekap th.hari { background: #e5e7eb; font-size: 8.5px; }
         table.rekap th.sesi { background: #facc15; font-size: 8.5px; }
+        table.rekap td.nomor { font-weight: bold; }
+        table.rekap td.nip { font-weight: bold; }
         table.rekap td.nama { text-align: left; padding-left: 4px; font-weight: bold; }
         table.rekap td.label { text-align: left; font-weight: bold; padding-left: 4px; }
     </style>
@@ -38,6 +41,7 @@
         <thead>
             <tr>
                 <th rowspan="2">NO</th>
+                <th rowspan="2">NIP</th>
                 <th rowspan="2">NAMA</th>
                 @foreach($hari as $h)
                     <th class="hari" colspan="2">{{ $h['label'] }}</th>
@@ -54,7 +58,8 @@
         <tbody>
             @forelse($baris as $b)
                 <tr>
-                    <td>{{ $b['no'] }}</td>
+                    <td class="nomor">{{ $b['no'] }}</td>
+                    <td class="nip">{{ $b['nip'] }}</td>
                     <td class="nama">{{ $b['nama'] }}</td>
                     @foreach($kolom as $k)
                         <td>{{ $b['sel'][$k['key']] ?? '' }}</td>
@@ -63,38 +68,38 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="{{ count($kolom) + 3 }}">Belum ada data pegawai.</td>
+                    <td colspan="{{ count($kolom) + 4 }}">Belum ada data pegawai.</td>
                 </tr>
             @endforelse
-        </tbody>
-
-        <tbody>
-            @foreach($ringkasan as $label => $nilai)
+            @foreach(['JUMLAH PEGAWAI' => 'JUMLAH PEGAWAI STAF', 'HADIR' => 'HADIR', 'TIDAK HADIR' => 'TIDAK HADIR'] as $key => $label)
                 <tr>
-                    <td colspan="2" class="label">{{ $label }}</td>
+                    <td class="label" colspan="3">{{ $label }}</td>
                     @foreach($kolom as $k)
-                        <td>{{ $nilai[$k['key']] ?? '' }}</td>
+                        <td><strong>{{ $ringkasan[$key][$k['key']] ?? '' }}</strong></td>
                     @endforeach
                     <td></td>
                 </tr>
             @endforeach
         </tbody>
 
-        <tbody>
-            <tr>
-                <td colspan="{{ count($kolom) + 3 }}" class="label">KETERANGAN</td>
-            </tr>
-            @foreach($keterangan as $label => $nilai)
-                <tr>
-                    <td colspan="2" class="label">{{ $label }}</td>
-                    @foreach($kolom as $k)
-                        <td>{{ $nilai[$k['key']] ?? '' }}</td>
-                    @endforeach
-                    <td></td>
-                </tr>
-            @endforeach
-        </tbody>
     </table>
 
+    <table class="tabel-keterangan mt-3" border=0>
+        <tr>
+            <th colspan="7" align="left">Keterangan</th>
+        </tr>
+  <tr>
+    <td><strong>✓</strong> : Hadir</td>
+    <td><strong>-</strong> : Tidak Hadir</td>
+    <td><strong>I</strong> : Izin</td>
+    <td><strong>S</strong> : Sakit</td>
+    <td><strong>DL</strong> : Dinas Luar</td>
+    <td><strong>C</strong> : Cuti</td>
+    <td><strong>T</strong> : Terlambat</td>
+  </tr>
+    </table>
+
+
+    
 </body>
 </html>

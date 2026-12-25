@@ -22,11 +22,18 @@ class AbsenController extends Controller
     /**
      * Tampilkan daftar rekap absen.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $validated = $request->validate([
+            'pegawai_id' => 'nullable|integer|exists:pegawai,id',
+        ]);
+
         $rekap = Rekap::with(['pegawai', 'detailRekap.pegawai'])
+            ->when($validated['pegawai_id'] ?? null, function ($query, $pegawaiId) {
+                $query->whereHas('detailRekap', fn ($details) => $details->where('pegawai_id', $pegawaiId));
+            })
             ->latest('tanggal')
-            ->paginate(10);
+            ->get();
 
         return view('absen.index', compact('rekap'));
     }
@@ -72,7 +79,7 @@ class AbsenController extends Controller
         $pegawai = Pegawai::orderBy('nama')->get();
 
         // Opsional: Ambil nilai enum langsung dari database atau definisikan array enum
-        $statusOptions = ['Hadir', 'Tidak Hadir', 'Izin', 'Sakit', 'Alpa', 'Dinas Luar', 'Cuti', 'Terlambat'];
+        $statusOptions = Rekap::STATUS;
 
         return view('absen.detail', compact('absen', 'pegawai', 'statusOptions'));
     }
@@ -83,7 +90,7 @@ public function storeDetail(Request $request, Rekap $absen)
     $request->validate([
         'detail' => 'required|array',
         'detail.*.pegawai_id' => 'required|exists:pegawai,id',
-        'detail.*.status' => 'required|string',
+        'detail.*.status' => ['required_with:detail', Rule::in(Rekap::STATUS)],
         
     ]);
 
@@ -142,11 +149,19 @@ public function storeDetail(Request $request, Rekap $absen)
          
         $validated = $request->validate([
             'jenis_apel' => 'required|in:Apel Pagi,Apel Siang',
-            'tanggal'       => 'required|date',
+            'tanggal' => [
+                'required',
+                'date',
+                Rule::unique(Rekap::class, 'tanggal')
+                    ->where(fn ($query) => $query->where('jenis_apel', $request->jenis_apel))
+                    ->ignore($absen->id),
+            ],
             'detail'        => 'nullable|array',
             'detail.*.pegawai_id'  => 'required_with:detail|exists:pegawai,id',
             'detail.*.status' => ['required_with:detail', Rule::in(Rekap::STATUS)],
             'detail.*.keterangan'  => 'nullable|string|max:255',
+        ], [
+            'tanggal.unique' => 'Sesi apel dengan tanggal dan jenis apel tersebut sudah dibuat.',
         ]);
 
         DB::transaction(function () use ($validated, $absen) {
@@ -175,21 +190,21 @@ public function storeDetail(Request $request, Rekap $absen)
             ->with('success', 'Data absen berhasil diperbarui.');
     }
 
-    /**
-     * Hapus data absen.
-     */
-    public function destroy(Rekap $absen)
-    {
-        $absen->delete();
+   /**
+         * Membatalkan sesi apel. Jika sesi sudah tidak ada (misalnya sudah dihapus
+         * saat meninggalkan halaman), cukup kembali ke daftar tanpa error.
+         */
+        public function destroy($id)
+        {
+            $absen = Rekap::find($id);
 
-        Swal::success([
-            'title' => 'Berhasil!',
-            'text'  => 'Data absen berhasil dihapus.',
-        ]);
+            if ($absen) {
+                $absen->delete();
+            }
 
-        return redirect()->route('absen.index')
-            ->with('success', 'Data absen berhasil dihapus.');
-    }
+            return redirect()->route('absen.index')
+                ->with('success', 'Sesi apel dibatalkan dan dihapus.');
+        }
 
     /**
  * Membatalkan sesi apel. Detail kehadiran ikut terhapus otomatis lewat cascade di database.
@@ -271,6 +286,6 @@ private function validasiRentang(Request $request): array
  */
     private function namaFile(Carbon $awal, Carbon $akhir, string $ekstensi): string
 {
-    return 'Rekap_Apel_' . $awal->format('d-m-Y') . '_sd_' . $akhir->format('d-m-Y') . '.' . $ekstensi;
+    return 'Tabel_Rekap_Apel' . $awal->format('d-m-Y') . '_sd_' . $akhir->format('d-m-Y') . '.' . $ekstensi;
 }
 }

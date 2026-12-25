@@ -68,46 +68,21 @@
                     @enderror
                 </div>
 
-                <!-- No HP -->
-                <div class="space-y-1.5">
-                    <label for="no_hp" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        No. Telepon / WhatsApp <span class="text-rose-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 text-xs font-medium">
-                            +62 /
-                        </div>
-                        <input type="number" 
-                               name="no_hp" 
-                               id="no_hp" 
-                               value="{{ old('no_hp') }}" 
-                               placeholder="81234567890"
-                               class="w-full pl-14 pr-4 py-2.5 bg-gray-50 border @error('no_hp') border-rose-300 focus:ring-rose-500 focus:border-rose-500 @else border-gray-200 focus:ring-indigo-500 focus:border-indigo-500 @enderror text-sm rounded-lg focus:outline-none focus:ring-2 focus:bg-white text-gray-800 placeholder-gray-400 transition-all"
-                               required>
-                    </div>
-                    @error('no_hp')
-                        <p class="text-xs text-rose-600 flex items-center gap-1 mt-1">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                            {{ $message }}
-                        </p>
-                    @enderror
-                </div>
+               
 
-                <!-- Email -->
+                <!-- NIP -->
                 <div class="space-y-1.5">
-                    <label for="email" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        Alamat Email <span class="text-rose-500">*</span>
+                    <label for="nip" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        NIP <span class="text-rose-500">*</span>
                     </label>
-                    <input type="email" 
-                           name="email" 
-                           id="email" 
-                           value="{{ old('email') }}" 
-                           placeholder="pegawai@instansi.go.id"
-                           class="w-full px-4 py-2.5 bg-gray-50 border @error('email') border-rose-300 focus:ring-rose-500 focus:border-rose-500 @else border-gray-200 focus:ring-indigo-500 focus:border-indigo-500 @enderror text-sm rounded-lg focus:outline-none focus:ring-2 focus:bg-white text-gray-800 placeholder-gray-400 transition-all"
+                    <input type="text" 
+                           name="nip" 
+                           id="nip" 
+                           value="{{ old('nip') }}" 
+                           placeholder="Masukkan NIP"
+                           class="w-full px-4 py-2.5 bg-gray-50 border @error('nip') border-rose-300 focus:ring-rose-500 focus:border-rose-500 @else border-gray-200 focus:ring-indigo-500 focus:border-indigo-500 @enderror text-sm rounded-lg focus:outline-none focus:ring-2 focus:bg-white text-gray-800 placeholder-gray-400 transition-all"
                            required>
-                    @error('email')
+                    @error('nip')
                         <p class="text-xs text-rose-600 flex items-center gap-1 mt-1">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>

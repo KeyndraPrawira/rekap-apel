@@ -42,8 +42,9 @@
             </div>
             <div>
                 <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Jumlah Pegawai yang Hadir</p>
-                <p class="text-sm font-semibold text-gray-900">{{ $rekap->detailRekap->where('status', 'Hadir')->count() }} orang</p>
-            
+                <p class="text-sm font-semibold text-gray-900">
+                    {{ $rekap->detailRekap->whereIn('status', ['Hadir', 'Terlambat'])->count() }} orang
+                </p>            
            
             </div>
     </div>
@@ -69,10 +70,12 @@
                                 @php
                                     $statusClasses = match($detail->status) {
                                         'Hadir' => 'bg-emerald-50 text-emerald-700 border-emerald-100',
-                                        'Izin'  => 'bg-amber-50 text-amber-700 border-amber-100',
-                                        'Sakit' => 'bg-sky-50 text-sky-700 border-sky-100',
-                                        'Alpa'  => 'bg-rose-50 text-rose-700 border-rose-100',
-                                        default => 'bg-gray-50 text-gray-700 border-gray-100',
+                                        'Tidak Hadir' => 'bg-rose-50 text-rose-700 border-rose-100',
+                                        'Izin' => 'bg-yellow-50 text-yellow-700 border-yellow-100',
+                                        'Dinas Luar' => 'bg-blue-50 text-blue-700 border-blue-100',
+                                        'Terlambat' => 'bg-orange-50 text-orange-700 border-orange-100',
+                                        'Cuti' => 'bg-rose-50 text-rose-700 border-rose-100',
+                                        default => 'bg-gray-50 text-black-700 border-gray-100',
                                     };
                                 @endphp
                                 <span class="px-2.5 py-1 text-xs font-medium rounded-md border {{ $statusClasses }}">{{ $detail->status }}</span>

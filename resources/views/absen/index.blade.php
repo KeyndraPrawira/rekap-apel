@@ -110,7 +110,7 @@
 <!-- Data Table -->
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
     <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+        <table class="data-table w-full text-left border-collapse">
             <thead>
                 <tr class="bg-gray-50/70 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     <th class="py-3.5 px-6 w-16 text-center">No</th>
@@ -122,7 +122,7 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 text-sm text-gray-600">
-                @forelse ($rekap as $index => $item)
+                @foreach ($rekap as $index => $item)
                     <tr class="hover:bg-indigo-50/30 transition-colors duration-150">
                         <td class="py-4 px-6 text-center font-medium text-gray-400">
                             {{ method_exists($rekap, 'firstItem') ? $rekap->firstItem() + $index : $index + 1 }}
@@ -165,26 +165,11 @@
                             </div>
                         </td>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="py-12 text-center text-gray-400">
-                            <svg class="w-12 h-12 mx-auto text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                            </svg>
-                            <p class="text-base font-medium text-gray-500">Belum Ada Data Absen</p>
-                            <p class="text-xs text-gray-400 mt-1">Klik tombol 'Tambah Absen' untuk menambahkan data baru.</p>
-                        </td>
-                    </tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
     </div>
 
-    @if(method_exists($rekap, 'links') && $rekap->hasPages())
-        <div class="px-6 py-4 bg-gray-50/50 border-t border-gray-100">
-            {{ $rekap->links() }}
-        </div>
-    @endif
 </div>
 
 <form id="global-delete-form" method="POST" class="hidden">
@@ -202,8 +187,8 @@
                 showCancelButton: true,
                 confirmButtonColor: '#e11d48',
                 cancelButtonColor: '#6b7280',
-                confirmButtonText: 'Ya, Hapus!',
                 cancelButtonText: 'Batal',
+                confirmButtonText: 'Ya, Hapus!',
                 customClass: {
                     popup: 'rounded-2xl',
                     confirmButton: 'px-4 py-2 rounded-lg text-sm font-medium',

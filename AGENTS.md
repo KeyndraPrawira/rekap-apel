@@ -45,3 +45,19 @@ php artisan boost:install
 
 Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
 </laravel-boost-guidelines>
+
+## prohibitions 
+- do not edit </database/migration> folder without user's permission
+- do not execute any command in terminal without user's permission 
+- do not edit/update that didn't need to do so
+- make sure using code format as the exist files, for example:
+  use '@section....@endsection' in every view files
+- do not write complex code out of the exist format.
+
+## UI/UX
+- Stop centering everything
+- Do not using any emoji
+- The UI(such as color, icon, etc.) is based on the </view/layouts/app> OR you can see the example in </view/layouts/sidebar>
+- Using purple color as it base
+
+

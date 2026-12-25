@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('pegawai', function (Blueprint $table) {
             $table->id();
+            $table->string('nip')->unique();
             $table->string('nama');
             $table->string('jabatan');
-            $table->string('no_hp');
-            $table->string('email')->unique();
             $table->timestamps();
         });
     }

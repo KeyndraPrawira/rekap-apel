@@ -63,8 +63,9 @@
             </div>
 
             <!-- Tombol Bantu: Set Semua Hadir -->
-            <button type="button" 
-                    onclick="setAllStatus('Hadir')"
+            <!-- Tombol Bantu: Tandai Semua Hadir -->
+            <button type="button"
+                    id="btn-tandai-semua-hadir"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-lg border border-emerald-200 transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -131,7 +132,7 @@
                                         required>
                                     <option value="" disabled {{ $currentStatus == '' ? 'selected' : '' }}>-- Pilih Status --</option>
                                     {{-- Sesuaikan daftar enum ini dengan kolom enum di tabel detail_absen kamu --}}
-                                   @foreach($statusOptions ?? ['Hadir', 'Tidak Hadir', 'Izin', 'Sakit', 'Dinas Luar', 'Cuti', 'Terlambat'] as $status)
+                                   @foreach($statusOptions as $status)
                                         <option value="{{ $status }}" {{ $currentStatus ==$status ? 'selected' : '' }}>
                                             {{ $status }}
                                         </option>
@@ -161,13 +162,7 @@
         </div>
 
 
-        <form id="form-batal-apel"
-            action="{{ route('absen.destroy', $absen->id) }}"
-            method="POST"
-            class="hidden">
-            @csrf
-            @method('DELETE')
-        </form>
+       
 
        <!-- Footer Simpan -->
 <div class="p-6 bg-gray-50/50 border-t border-gray-100 flex items-center justify-end gap-3">
@@ -186,16 +181,16 @@
     </button>
 </div>
 </form>
+
+ <form id="form-batal-apel"
+            action="{{ route('absen.destroy', $absen->id) }}"
+            method="POST"
+            class="hidden">
+            @csrf
+            @method('DELETE')
+        </form>
 </div>
 
-<!-- Form hapus sesi apel, wajib di luar form utama -->
-<form id="form-batal-apel"
-      action="{{ route('absen.destroy', $absen->id) }}"
-      method="POST"
-      class="hidden">
-    @csrf
-    @method('DELETE')
-</form>
 
 <script>
     /**
@@ -236,7 +231,6 @@
                 cancelButtonText: 'Tidak',
                 confirmButtonColor: '#dc2626',
                 cancelButtonColor: '#6b7280',
-                reverseButtons: true
             }).then(function (result) {
                 if (result.isConfirmed) {
                     sudahSelesai = true;
@@ -260,6 +254,32 @@
             navigator.sendBeacon(urlHapus, data);
         });
     })();
+
+
+    // Tombol bantu: Tandai semua pegawai sebagai Hadir
+   // Tombol Tandai Semua Hadir: set setiap dropdown status ke opsi "Hadir"
+        (function () {
+            const btnTandaiSemua = document.getElementById('btn-tandai-semua-hadir');
+            const formUtama = document.getElementById('form-detail-apel');
+
+            if (!btnTandaiSemua || !formUtama) {
+                console.warn('Tombol atau form tandai semua hadir tidak ditemukan.');
+                return;
+            }
+
+            btnTandaiSemua.addEventListener('click', function () {
+                formUtama.querySelectorAll('.status-select').forEach(function (select) {
+                    // Cocokkan opsi "Hadir" tanpa memperhatikan huruf besar/kecil dan spasi
+                    const opsiHadir = Array.from(select.options).find(function (opsi) {
+                        return opsi.value.trim().toLowerCase() === 'hadir';
+                    });
+
+                    if (opsiHadir) {
+                        select.value = opsiHadir.value;
+                    }
+                });
+            });
+        })();
 </script>
 
 

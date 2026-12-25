@@ -72,19 +72,19 @@
                     @enderror
                 </div>
 
-                <!-- Input Nomor HP -->
+                <!-- Input NIP -->
                 <div>
-                    <label for="no_hp" class="block text-sm font-semibold text-gray-700 mb-2">
-                        Nomor HP / WhatsApp <span class="text-rose-500">*</span>
+                    <label for="nip" class="block text-sm font-semibold text-gray-700 mb-2">
+                        NIP <span class="text-rose-500">*</span>
                     </label>
                     <input type="text" 
-                           id="no_hp" 
-                           name="no_hp" 
-                           value="{{ old('no_hp', $pegawai->no_hp) }}" 
-                           placeholder="Contoh: 081234567890"
-                           class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition @error('no_hp') border-rose-500 @enderror" 
+                           id="nip" 
+                           name="nip" 
+                           value="{{ old('nip', $pegawai->nip) }}" 
+                           placeholder="Masukkan NIP"
+                           class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition @error('nip') border-rose-500 @enderror" 
                            required>
-                    @error('no_hp')
+                    @error('nip')
                         <p class="text-rose-500 text-xs mt-1.5 font-medium flex items-center gap-1">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -94,27 +94,7 @@
                     @enderror
                 </div>
 
-                <!-- Input Email -->
-                <div>
-                    <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
-                        Alamat Email <span class="text-rose-500">*</span>
-                    </label>
-                    <input type="email" 
-                           id="email" 
-                           name="email" 
-                           value="{{ old('email', $pegawai->email) }}" 
-                           placeholder="contoh@email.com"
-                           class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition @error('email') border-rose-500 @enderror" 
-                           required>
-                    @error('email')
-                        <p class="text-rose-500 text-xs mt-1.5 font-medium flex items-center gap-1">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                            {{ $message }}
-                        </p>
-                    @enderror
-                </div>
+               
 
             </div>
 

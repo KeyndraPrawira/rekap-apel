@@ -5,41 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Rekap apel - Admin Lapas</title>
-    
+
+    <link rel="preload" as="image" href="{{ asset('profile/logo-kemenimipas.png') }}" fetchpriority="high">
+
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Alpine.js (Standar Laravel Breeze untuk Interaktivitas UI) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    
-    <!-- FontAwesome CDN untuk Icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- SweetAlert2 -->
-   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-
-    <!-- Custom Tailwind Configuration untuk Menyesuaikan Warna Theme -->
     <script>
-        tailwind.config = {
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
                             50: '#f4f5fa',
                             100: '#e9ebf5',
-                            500: '#5156be', // Warna aksen ungu Minia
+                            500: '#5156be',
                             600: '#484cb0',
                             700: '#3c3f93',
                         },
-                        sidebar: '#fafbfe', // Warna latar sidebar sesuai gambar
+                        sidebar: '#fafbfe',
                         bodybg: '#f8f8fb'
                     }
                 }
             }
-        }
+        };
     </script>
+    <script defer src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js (Standar Laravel Breeze untuk Interaktivitas UI) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
+    <!-- FontAwesome CDN untuk Icon -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
+    </noscript>
+
+    <!-- SweetAlert2 -->
+   <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script defer src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+
+
     <style>
         /* Smooth transitions untuk collapse sidebar */
         .transition-width {
@@ -58,9 +66,18 @@
         }
 
          [x-cloak] { display: none !important; }
+
+        table.dataTable thead th {
+            text-align: center !important;
+        }
+
+        table.dataTable tbody td {
+            text-align: left !important;
+        }
     </style>
 </head>
 <body class="bg-bodybg font-sans text-gray-700 antialiased flex min-h-screen">
+    @include('layouts.loading')
 
     <!-- ========================================== -->
     <!-- OVERLAY UNTUK TAMPILAN MOBILE             -->
@@ -116,5 +133,26 @@
 
    
 
+    <script>
+        const initDataTables = () => {
+            document.querySelectorAll('.data-table:not([data-dt-initialized])').forEach((table) => {
+                new DataTable(table, {
+                    pageLength: 10,
+                    language: {
+                        search: 'Cari:',
+                        lengthMenu: 'Tampilkan _MENU_ data',
+                        info: 'Menampilkan _START_–_END_ dari _TOTAL_ data',
+                        infoEmpty: 'Tidak ada data',
+                        zeroRecords: 'Data tidak ditemukan',
+                        emptyTable: 'Belum ada data',
+                        paginate: { previous: 'Sebelumnya', next: 'Berikutnya' },
+                    },
+                });
+                table.dataset.dtInitialized = 'true';
+            });
+        };
+        document.addEventListener('DOMContentLoaded', initDataTables);
+        document.addEventListener('turbo:load', initDataTables);
+    </script>
 </body>
 </html>

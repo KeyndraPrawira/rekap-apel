@@ -1,10 +1,9 @@
 @php
     // Daftar field form, cukup diubah di sini jika ada kolom baru
     $fieldsPegawai = [
+        'nip'     => ['label' => 'NIP', 'type' => 'text'],
         'nama'    => ['label' => 'Nama Lengkap', 'type' => 'text'],
         'jabatan' => ['label' => 'Jabatan', 'type' => 'text'],
-        'no_hp'   => ['label' => 'Nomor HP / WhatsApp', 'type' => 'text'],
-        'email'   => ['label' => 'Alamat Email', 'type' => 'email'],
     ];
 @endphp
 
@@ -89,10 +88,10 @@
         $oldMode = old('pegawai_id') ? 'edit' : 'create';
         $oldPegawai = [
             'id'      => old('pegawai_id'),
+            'nip'     => old('nip'),
             'nama'    => old('nama'),
             'jabatan' => old('jabatan'),
-            'no_hp'   => old('no_hp'),
-            'email'   => old('email'),
+ 
         ];
     @endphp
     document.addEventListener('DOMContentLoaded', () => {

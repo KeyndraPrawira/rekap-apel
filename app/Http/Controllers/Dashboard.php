@@ -18,7 +18,7 @@ class Dashboard extends Controller
             'selesai' => 'nullable|date|required_with:mulai',
         ]);
 
-        $mulai = $request->input('mulai');
+        $mulai = $request->input('mulai'); 
         $selesai = $request->input('selesai');
 
         // Filter periode hanya aktif jika kedua tanggal diisi; jika tidak, tampilkan seluruh data
@@ -55,11 +55,28 @@ class Dashboard extends Controller
         }
          
 
+        // Ringkasan status seluruh pegawai pada periode yang dipilih
+        $statusApel = DetailRekap::query()
+            ->join('rekap', 'detail_rekap.rekap_id', '=', 'rekap.id')
+            ->when($terfilter, fn ($q) => $q->whereBetween('rekap.tanggal', [$mulai, $selesai]))
+            ->selectRaw('rekap.jenis_apel, detail_rekap.status, COUNT(*) as jumlah')
+            ->groupBy('rekap.jenis_apel', 'detail_rekap.status')
+            ->get()
+            ->groupBy('jenis_apel');
+
+        $hitungStatus = fn ($jenis) => array_map(
+            fn ($status) => (int) ($statusApel->get($jenis, collect())->firstWhere('status', $status)->jumlah ?? 0),
+            Rekap::STATUS
+        );
+
         return view('dashboard', [
             'jumlahPegawai' => $jumlahPegawai,
             'labels' => $labels,
-            'dataPagi' => $dataPagi,
+            'dataPagi' => $dataPagi,        
             'dataSiang' => $dataSiang,
+            'statusLabels' => Rekap::STATUS,
+            'dataStatusPagi' => $hitungStatus('Apel Pagi'),
+            'dataStatusSiang' => $hitungStatus('Apel Siang'),
             'mulai' => $terfilter ? $mulai : null,
             'selesai' => $terfilter ? $selesai : null,
         ]);

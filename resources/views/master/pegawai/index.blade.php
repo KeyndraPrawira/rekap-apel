@@ -28,14 +28,14 @@
 
 <!-- Data Table -->
 <div class="overflow-x-auto">
-    <table class="w-full text-left border-collapse">
+    <table class="{{ $pegawai->isNotEmpty() ? 'data-table' : '' }} w-full text-left border-collapse">
         <thead>
             <tr class="bg-gray-50/70 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                 <th class="py-3.5 px-6 w-16 text-center">No</th>
+                <th class="py-3.5 px-6">NIP</th>
                 <th class="py-3.5 px-6">Nama Pegawai</th>
                 <th class="py-3.5 px-6">Jabatan</th>
-                <th class="py-3.5 px-6">No HP</th>
-                <th class="py-3.5 px-6">Email</th>
+   
                 <th class="py-3.5 px-6 text-center w-36">Aksi</th>
             </tr>
         </thead>
@@ -45,6 +45,7 @@
                     <td class="py-4 px-6 text-center font-medium text-gray-400">
                         {{ method_exists($pegawai, 'firstItem') ?$pegawai->firstItem() + $index :$index + 1 }}
                     </td>
+                    <td class="py-4 px-6 whitespace-nowrap text-gray-600">{{ $item->nip }}</td>
                     <td class="py-4 px-6 font-semibold text-gray-900 whitespace-nowrap">
                         <div class="flex items-center gap-3">
                             
@@ -56,22 +57,24 @@
                             {{ $item->jabatan }}
                         </span>
                     </td>
-                    <td class="py-4 px-6 whitespace-nowrap text-gray-600">
-                        {{ $item->no_hp }}
-                    </td>
-                    <td class="py-4 px-6 whitespace-nowrap text-gray-600">
-                        {{ $item->email }}
-                    </td>
+                   
                     <td class="py-4 px-6 text-center whitespace-nowrap">
                         <div class="flex items-center justify-center gap-2">
+                            <a href="{{ route('pegawai.show', $item->id) }}"
+                                    title="Lihat Kehadiran"
+                                    class="p-1.5 text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </a>
                             <!-- Edit Button -->
                            <button type="button"
                                     onclick="openModalPegawai('edit', this.dataset)"
                                     data-id="{{ $item->id }}"
+                                    data-nip="{{ $item->nip }}"
                                     data-nama="{{ $item->nama }}"
                                     data-jabatan="{{ $item->jabatan }}"
-                                    data-no_hp="{{ $item->no_hp }}"
-                                    data-email="{{ $item->email }}"
                                     title="Edit Data"
                                     class="p-1.5 text-amber-600 hover:text-amber-700 hover:bg-amber-50 rounded-lg transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -105,13 +108,6 @@
         </tbody>
     </table>
 </div>
-
-<!-- Pagination -->
-@if(method_exists($pegawai, 'links') &&$pegawai->hasPages())
-    <div class="px-6 py-4 bg-gray-50/50 border-t border-gray-100">
-        {{ $pegawai->links() }}
-    </div>
-@endif
 
 @include('master.pegawai.form_modal')
 

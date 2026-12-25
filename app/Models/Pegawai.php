@@ -9,10 +9,10 @@ class Pegawai extends Model
     protected $table = 'pegawai';
 
     protected $fillable = [
+        'nip',
         'nama',
         'jabatan',
-        'no_hp',
-        'email',
+        
     ];
 
     public function rekap()

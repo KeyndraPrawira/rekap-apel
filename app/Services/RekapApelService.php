@@ -87,7 +87,7 @@ class RekapApelService
                 if ($item->status === 'Hadir') {
                     $hadir++;
                 } else {
-                    $tidakHadir++;
+                $tidakHadir++;
                 }
 
                 if (isset($hitung[$item->status])) {
@@ -109,6 +109,7 @@ class RekapApelService
         foreach ($pegawai as $index => $p) {
             $baris[] = [
                 'no'   => $index + 1,
+                'nip'  => $p->nip,
                 'nama' => $this->formatNama($p->nama),
                 'sel'  => $sel[$p->id] ?? [],
             ];

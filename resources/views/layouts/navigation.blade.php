@@ -24,8 +24,8 @@
                         class="flex items-center gap-3 p-1.5 rounded-lg hover:bg-gray-100 focus:outline-none"
                     >
                         <img 
-                            src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=80" 
-                            alt="Avatar Shawn L." 
+                            src="{{ asset('profile/user profile photo.jpg') }}" 
+                            alt="Avatar Admin" 
                             class="w-8 h-8 rounded-full object-cover border border-gray-200"
                         >
                         <span class="hidden md:inline-block font-semibold text-sm text-gray-700">{{ Auth::user()->name }}</span>
