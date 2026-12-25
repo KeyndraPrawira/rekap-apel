@@ -56,7 +56,7 @@
                 </button>
             </div>
 
-            <form method="GET" class="space-y-4">
+            <form method="GET" data-turbo="false" class="space-y-4">
                 <div>
                     <label for="tanggal_awal" class="block text-sm font-medium text-gray-700 mb-1">Tanggal Awal</label>
                     <input type="date"
