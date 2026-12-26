@@ -10,15 +10,19 @@
     <!-- Header Logo Sidebar -->
     <div class="h-16 flex items-center justify-between px-5 border-b border-gray-100 shrink-0">
         <a href="#" class="flex items-center gap-3">
-               <img src="{{ asset('profile/logo-kemenimipas.png') }}" width="45px" alt="logo kemenmipas">
-            
-            <span
-                x-show="(sidebarOpen && !mobileSidebarOpen) || mobileSidebarOpen"
-                x-transition
-                class="font-bold text-xl text-gray-800 tracking-wide truncate"
+            <img
+                x-show="sidebarOpen || mobileSidebarOpen"
+                src="{{ asset('profile/logo-sipaten.png') }}"
+                class="h-11 w-auto"
+                alt="SIPATEN"
             >
-                SIPATEN
-            </span>
+            <img
+                x-show="!sidebarOpen && !mobileSidebarOpen"
+                x-cloak
+                src="{{ asset('profile/icon-sipaten.png') }}"
+                class="h-10 w-10 object-contain"
+                alt="SIPATEN"
+            >
         </a>
         <!-- Tombol tutup sidebar untuk mobile -->
         <button @click="mobileSidebarOpen = false" class="lg:hidden text-gray-500 hover:text-gray-700">

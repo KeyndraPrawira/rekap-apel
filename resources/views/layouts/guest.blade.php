@@ -7,6 +7,8 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
+        <link rel="icon" type="image/png" href="{{ asset('profile/icon-sipaten.png') }}">
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -17,9 +19,8 @@
     <body class="font-sans text-gray-900 antialiased">
         <main class="min-h-screen grid lg:grid-cols-2 bg-[#f7f7fb]">
             <section class="hidden lg:flex flex-col justify-between bg-indigo-700 px-12 py-10 text-white xl:px-20">
-                <a href="/" class="inline-flex items-center gap-3 w-fit">
-                    <img src="{{asset('profile/Logo_Kementrian_Imigrasi_dan_Pemasyarakatan_(2024).png')}}" width="50px" alt="">
-                    <span class="text-lg font-bold tracking-wide">SIPATEN</span>
+                <a href="/" class="inline-flex w-fit items-center rounded-xl bg-white px-4 py-3">
+                    <img src="{{ asset('profile/logo-sipaten.png') }}" class="h-14 w-auto" alt="SIPATEN">
                 </a>
 
                 <div class="max-w-lg py-16">
@@ -32,13 +33,8 @@
             </section>
 
             <section class="flex min-h-screen flex-col px-5 py-6 sm:px-10 lg:px-12">
-                <a href="/" class="inline-flex items-center gap-2 text-sm font-bold text-indigo-700 lg:hidden">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-700 text-white">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 4h8a2 2 0 0 1 2 2v14H6V6a2 2 0 0 1 2-2Zm2 0V2h4v2m-4 6h4m-4 4h4m-4 4h2" />
-                        </svg>
-                    </span>
-                    Rekap Apel
+                <a href="/" class="inline-flex w-fit items-center lg:hidden">
+                    <img src="{{ asset('profile/logo-sipaten.png') }}" class="h-12 w-auto" alt="SIPATEN">
                 </a>
 
                 <div class="flex flex-1 items-center justify-center py-10 lg:py-0">

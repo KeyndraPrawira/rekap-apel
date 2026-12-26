@@ -6,7 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Rekap apel - Admin Lapas</title>
 
-    <link rel="preload" as="image" href="{{ asset('profile/logo-kemenimipas.png') }}" fetchpriority="high">
+    <link rel="icon" type="image/png" href="{{ asset('profile/icon-sipaten.png') }}">
+    <link rel="preload" as="image" href="{{ asset('profile/logo-sipaten.png') }}" fetchpriority="high">
 
     <!-- Tailwind CSS CDN -->
     <script>
